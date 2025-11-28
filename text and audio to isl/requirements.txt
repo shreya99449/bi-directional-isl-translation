@@ -1,0 +1,15 @@
+numpy
+matplotlib
+opencv-python
+easygui
+Pillow
+SpeechRecognition
+googletrans==3.1.0a0
+pocketsphinx
+pyaudio
+torch
+torchvision
+timm
+transformers
+xgboost
+pyttsx3
