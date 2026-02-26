@@ -14,18 +14,31 @@ from datetime import date
 from tkinter import messagebox
 import sys
 import random
+import subprocess
 from creating_dataset import cd_main
 from Prediction import pred_main
 from Reverse_Recognition import rr_main
 
-#global variables
-bg=None
-selection=1
+# global variables
+# sunset-inspired color palette for the UI
+SUNSET_BG = "#2b1b3f"        # deep purple background
+SUNSET_HEADER = "#ff8c42"   # warm orange header
+SUNSET_FOOTER = "#3b2645"   # darker purple footer/status
+SUNSET_TEXT = "#ffffff"     # white text for contrast
+
+bg = None
+selection = 1
+
+# resolve database path relative to this file so it works from any CWD
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+FILES_DIR = os.path.join(BASE_DIR, "files")
+DB_PATH = os.path.join(FILES_DIR, "users_info.db")
 
 
 # =====================Create Database=============================================
 def createdb():
-    conn = sqlite3.connect('files/users_info.db')
+    os.makedirs(FILES_DIR, exist_ok=True)
+    conn = sqlite3.connect(DB_PATH)
     c = conn.cursor()
     c.execute(
         "CREATE TABLE IF NOT EXISTS users (name TEXT , passs TEXT,sqltime TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL)")
@@ -45,7 +58,7 @@ def saveadmin():
     elif pass_err == "":
         messagebox.showinfo("Invalid input", "Password can't be Empty")
     else:
-        conn = sqlite3.connect("files/users_info.db")
+        conn = sqlite3.connect(DB_PATH)
         c = conn.cursor()
         c.execute("INSERT INTO users(name,passs) VALUES(?,?) ", (name_entry.get(), pass_entry.get()))
         conn.commit()
@@ -57,7 +70,7 @@ def loggin():
     while True:
         a = name2_entry.get()
         b = pass2_entry.get()
-        with sqlite3.connect("files/users_info.db") as db:
+        with sqlite3.connect(DB_PATH) as db:
             cursor = db.cursor()
         find_user = ("SELECT * FROM users WHERE name = ? AND passs = ?")
         cursor.execute(find_user, [(a), (b)])
@@ -67,10 +80,10 @@ def loggin():
                 window.destroy()
                 # ==================Window2+CreateFrame+Animation============================================================
                 window2 = Tk()
-                f1 = Frame(window2)
-                f2 = Frame(window2)
-                f3 = Frame(window2)
-                f4 = Frame(window2)
+                f1 = Frame(window2, bg=SUNSET_BG)
+                f2 = Frame(window2, bg=SUNSET_BG)
+                f3 = Frame(window2, bg=SUNSET_BG)
+                f4 = Frame(window2, bg=SUNSET_BG)
 
                 def swap(frame):
                     frame.tkraise()
@@ -79,15 +92,30 @@ def loggin():
                     frame.place(x=0, y=0, width=400, height=400)
                 window2.geometry("400x400+420+170")
                 window2.resizable(False, False)
-                label3 = Label(f1, text="User Panel", font=("arial", 20, "bold"), bg="grey16", fg="white",
+                window2.configure(bg=SUNSET_BG)
+
+                label3 = Label(f1, text="User Panel", font=("arial", 20, "bold"),
+                               bg=SUNSET_HEADER, fg=SUNSET_TEXT,
                                relief=SUNKEN)
                 label3.pack(side=TOP, fill=X)
 
-                label4 = Label(f2, text="                            Indian Sign Language Recognition System", font=("arial", 10, "bold"), bg="grey16",
-                               fg="white")
+                label4 = Label(
+                    f2,
+                    text="                            Indian Sign Language Recognition System",
+                    font=("arial", 10, "bold"),
+                    bg=SUNSET_FOOTER,
+                    fg=SUNSET_TEXT,
+                )
                 label4.pack(side=BOTTOM, fill=X)
-                statusbar = Label(f1, text="                            Indian Sign Language Recognition System", font=("arial", 8, "bold"),
-                                  bg="grey16", fg="white", relief=SUNKEN, anchor=W)
+                statusbar = Label(
+                    f1,
+                    text="                            Indian Sign Language Recognition System",
+                    font=("arial", 8, "bold"),
+                    bg=SUNSET_FOOTER,
+                    fg=SUNSET_TEXT,
+                    relief=SUNKEN,
+                    anchor=W,
+                )
                 statusbar.pack(side=BOTTOM, fill=X)
 
                 class AnimatedGIF(Label, object):
@@ -96,22 +124,36 @@ def loggin():
                         self._loc = 0
                         self._forever = forever
                         self._is_running = False
-                        im = Image.open(path)
+
+                        # resolve image path relative to this file
+                        img_path = path
+                        if not os.path.isabs(img_path):
+                            img_path = os.path.join(BASE_DIR, img_path)
+
                         self._frames = []
-                        i = 0
                         try:
-                            while True:
-                                photoframe = ImageTk.PhotoImage(im.copy().convert('RGBA'))
-                                self._frames.append(photoframe)
-                                i += 1
-                                im.seek(i)
-                        except EOFError:
-                            pass
-                        self._last_index = len(self._frames) - 1
-                        try:
-                            self._delay = im.info['duration']
-                        except:
+                            im = Image.open(img_path)
+                            i = 0
+                            try:
+                                while True:
+                                    photoframe = ImageTk.PhotoImage(im.copy().convert('RGBA'))
+                                    self._frames.append(photoframe)
+                                    i += 1
+                                    im.seek(i)
+                            except EOFError:
+                                pass
+                            self._last_index = len(self._frames) - 1
+                            try:
+                                self._delay = im.info.get('duration', 100)
+                            except Exception:
+                                self._delay = 100
+                        except FileNotFoundError:
+                            # if GIF is missing, fall back to an empty transparent frame
+                            blank = Image.new('RGBA', (1, 1), (0, 0, 0, 0))
+                            self._frames.append(ImageTk.PhotoImage(blank))
+                            self._last_index = 0
                             self._delay = 100
+
                         self._callback_id = None
                         super(AnimatedGIF, self).__init__(master, image=self._frames[0])
 
@@ -171,11 +213,46 @@ def loggin():
                         super(AnimatedGIF, self).place_forget(**kwargs)
 
                 if __name__ == "__main__":
-                    l = AnimatedGIF(f1, "files/gif2.gif")
-                    l.pack()
+                    # simple sun-rise animation drawn on a canvas
+                    canvas = Canvas(f1, width=260, height=220, bg=SUNSET_BG, highlightthickness=0)
+                    canvas.pack(pady=10)
 
-                label4 = Label(f3, text="                            Indian Sign Language Recognition System", font=("arial", 10, "bold"), bg="grey16",
-                               fg="white")
+                    # sky and horizon
+                    canvas.create_rectangle(0, 0, 260, 220, fill=SUNSET_BG, outline="")
+                    canvas.create_rectangle(0, 140, 260, 220, fill=SUNSET_FOOTER, outline="")
+
+                    sun_radius = 40
+                    sun_center_x = 130
+                    start_center_y = 190
+                    target_center_y = 90
+
+                    sun = canvas.create_oval(
+                        sun_center_x - sun_radius,
+                        start_center_y - sun_radius,
+                        sun_center_x + sun_radius,
+                        start_center_y + sun_radius,
+                        fill="#ffb45a",
+                        outline="",
+                    )
+
+                    target_top = target_center_y - sun_radius
+
+                    def animate_sun():
+                        x1, y1, x2, y2 = canvas.coords(sun)
+                        if y1 <= target_top:
+                            return
+                        canvas.move(sun, 0, -1)
+                        canvas.after(20, animate_sun)
+
+                    animate_sun()
+
+                label4 = Label(
+                    f3,
+                    text="                            Indian Sign Language Recognition System",
+                    font=("arial", 10, "bold"),
+                    bg=SUNSET_FOOTER,
+                    fg=SUNSET_TEXT,
+                )
                 label4.pack(side=BOTTOM, fill=X)
 
                 # =========================Main Buttons=========================================
@@ -183,7 +260,40 @@ def loggin():
                 btn2w2 = ttk.Button(f1, text="Predict Sign", command=pred_main)
                 btn2w2.place(x=255, y=115, width=150, height=30)
 
-                btn3w2 = ttk.Button(f1, text="Translate speech", command=rr_main)
+                def launch_text_audio_isl():
+                    try:
+                        # Prefer ISL-CONVERTER-main (new integrated project) inside this repo
+                        base_dir = os.path.dirname(os.path.abspath(__file__))
+                        project_root = os.path.dirname(os.path.dirname(base_dir))
+                        converter_root = os.path.join(project_root, "ISL-CONVERTER-main")
+                        if not os.path.isdir(converter_root):
+                            messagebox.showerror(
+                                "Missing converter",
+                                f"Could not find 'ISL-CONVERTER-main' at:\n{converter_root}\n\n"
+                                f"Please ensure the 'ISL-CONVERTER-main' folder is inside the "
+                                f"'Indian-Sign-Language-Recognition-master' folder."
+                            )
+                            return
+
+                        # Try to start backend API (FastAPI / uvicorn) in background
+                        backend_dir = os.path.join(converter_root, "backend")
+                        if os.path.isdir(backend_dir):
+                            try:
+                                subprocess.Popen(
+                                    [sys.executable, "-m", "uvicorn", "server:app", "--port", "8000"],
+                                    cwd=backend_dir,
+                                    stdout=subprocess.DEVNULL,
+                                    stderr=subprocess.DEVNULL,
+                                )
+                            except Exception:
+                                pass
+
+                        # Finally, open frontend URL (assumes you have already run `npm install` once)
+                        os.system("start \"\" http://localhost:3000/")
+                    except Exception as e:
+                        messagebox.showerror("Error", f"Failed to launch Text/Audio to ISL module:\n{e}")
+
+                btn3w2 = ttk.Button(f1, text="Translate speech", command=launch_text_audio_isl)
                 btn3w2.place(x=255, y=170, width=150, height=30)
 
                 btn6w2 = ttk.Button(f1, text="Create Signs", command=cd_main)
@@ -191,10 +301,15 @@ def loggin():
 
                 # =========================Developers Page=========================================
 
-                label10 = Label(f4, text="", font=("arial", 20, "bold"), bg="grey16", fg="white")
+                label10 = Label(f4, text="", font=("arial", 20, "bold"), bg=SUNSET_HEADER, fg=SUNSET_TEXT)
                 label10.pack(side=TOP, fill=X)
-                label11 = Label(f4, text="     Indian Sign Language Recognition System", font=("arial", 10, "bold"), bg="grey16",
-                                fg="white")
+                label11 = Label(
+                    f4,
+                    text="     Indian Sign Language Recognition System",
+                    font=("arial", 10, "bold"),
+                    bg=SUNSET_FOOTER,
+                    fg=SUNSET_TEXT,
+                )
                 label11.pack(side=BOTTOM, fill=X)
 
                 label10 = Label(f4, text=" Information Will be Added Soon!", font=("arial", 12, "bold"))
@@ -232,43 +347,93 @@ def loggin():
 
 window = Tk()
 window.title("Login Panel")
-Label1 = Label(window, text="Login Panel", font=("arial", 20, "bold"), bg="grey19", fg="white")
+
+# apply sunset theme to the login/sign-up window
+window.configure(bg=SUNSET_BG)
+
+Label1 = Label(
+    window,
+    text="Login Panel",
+    font=("arial", 20, "bold"),
+    bg=SUNSET_HEADER,
+    fg=SUNSET_TEXT,
+)
 Label1.pack(side=TOP, fill=X)
-Label2 = Label(window, text="", font=("arial", 10, "bold"), bg="grey19", fg="white")
+
+Label2 = Label(
+    window,
+    text="",
+    font=("arial", 10, "bold"),
+    bg=SUNSET_FOOTER,
+    fg=SUNSET_TEXT,
+)
 Label2.pack(side=BOTTOM, fill=X)
+
+# create a ttk style that matches the sunset palette
+style = ttk.Style()
+style.theme_use("clam")
+style.configure(
+    "Sunset.TFrame",
+    background=SUNSET_BG,
+)
+style.configure(
+    "Sunset.TNotebook",
+    background=SUNSET_BG,
+    borderwidth=0,
+)
+style.configure(
+    "Sunset.TNotebook.Tab",
+    padding=(10, 4),
+    background=SUNSET_FOOTER,
+    foreground=SUNSET_TEXT,
+)
+style.map(
+    "Sunset.TNotebook.Tab",
+    background=[("selected", SUNSET_HEADER)],
+)
+style.configure(
+    "Sunset.TButton",
+    padding=4,
+    background=SUNSET_HEADER,
+    foreground=SUNSET_TEXT,
+)
 
 # ====================Login and Signup Tabs====================================
 
-nb = ttk.Notebook(window)
-tab1 = ttk.Frame(nb)
-tab2 = ttk.Frame(nb)
+nb = ttk.Notebook(window, style="Sunset.TNotebook")
+tab1 = ttk.Frame(nb, style="Sunset.TFrame")
+tab2 = ttk.Frame(nb, style="Sunset.TFrame")
 nb.add(tab1, text="Login")
 nb.add(tab2, text="Sign_up")
 nb.pack(expand=True, fill="both")
 
+# helper to create sunset labels
+def sunset_label(parent, text, **kwargs):
+    return Label(parent, text=text, font=("arial", 10, "bold"), bg=SUNSET_BG, fg=SUNSET_TEXT, **kwargs)
+
 # =============Login tab=========================================
 
-name2_label = Label(tab1, text="Name", font=("arial", 10, "bold"))
+name2_label = sunset_label(tab1, "Name")
 name2_label.place(x=10, y=10)
 name2_entry = StringVar()
 name2_entry = ttk.Entry(tab1, textvariable=name2_entry)
 name2_entry.place(x=90, y=10)
 name2_entry.focus()
 
-pass2_label = Label(tab1, text="Password", font=("arial", 10, "bold"))
+pass2_label = sunset_label(tab1, "Password")
 pass2_label.place(x=10, y=40)
 pass2_entry = StringVar()
 pass2_entry = ttk.Entry(tab1, textvariable=pass2_entry, show="*")
 pass2_entry.place(x=90, y=40)
 
 # =====================Signup Tab===============================
-name_label = Label(tab2, text="Name", font=("arial", 10, "bold"))
+name_label = sunset_label(tab2, "Name")
 name_label.place(x=10, y=10)
 name_entry = StringVar()
 name_entry = ttk.Entry(tab2, textvariable=name_entry)
 name_entry.place(x=90, y=10)
 name_entry.focus()
-pass_label = Label(tab2, text="Password", font=("arial", 10, "bold"))
+pass_label = sunset_label(tab2, "Password")
 pass_label.place(x=10, y=40)
 pass_entry = StringVar()
 pass_entry = ttk.Entry(tab2, textvariable=pass_entry, show="*")
@@ -281,14 +446,14 @@ def clear():
 
 # ===============User Buttons==============================================
 
-btn1 = ttk.Button(tab2, text="Add User", command=saveadmin)
+btn1 = ttk.Button(tab2, text="Add User", command=saveadmin, style="Sunset.TButton")
 btn1.place(x=50, y=80)
-btn2 = ttk.Button(tab2, text="Clear", command=clear)
+btn2 = ttk.Button(tab2, text="Clear", command=clear, style="Sunset.TButton")
 btn2.place(x=140, y=80)
 
 # ================Login Button Main======================================
 
-btn3 = ttk.Button(tab1, text="Login", width=20, command=loggin)
+btn3 = ttk.Button(tab1, text="Login", width=20, command=loggin, style="Sunset.TButton")
 btn3.place(x=87, y=80)
 
 window.geometry("400x400+420+170")

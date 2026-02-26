@@ -1,0 +1,913 @@
+{
+  "words": [
+    {
+      "sign": "thank",
+      "filename": "thank.mp4",
+      "path": "words/thank.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "sad",
+      "filename": "sad.mp4",
+      "path": "words/sad.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "self",
+      "filename": "self.mp4",
+      "path": "words/self.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "safe",
+      "filename": "safe.mp4",
+      "path": "words/safe.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "also",
+      "filename": "also.mp4",
+      "path": "words/also.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "language",
+      "filename": "language.mp4",
+      "path": "words/language.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "4",
+      "filename": "4.mp4",
+      "path": "words/4.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "be",
+      "filename": "be.mp4",
+      "path": "words/be.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "his",
+      "filename": "his.mp4",
+      "path": "words/his.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "how",
+      "filename": "how.mp4",
+      "path": "words/how.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "great",
+      "filename": "great.mp4",
+      "path": "words/great.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "thank you",
+      "filename": "thank you.mp4",
+      "path": "words/thank you.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "6",
+      "filename": "6.mp4",
+      "path": "words/6.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "do not",
+      "filename": "do not.mp4",
+      "path": "words/do not.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "that",
+      "filename": "that.mp4",
+      "path": "words/that.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "from",
+      "filename": "from.mp4",
+      "path": "words/from.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "home",
+      "filename": "home.mp4",
+      "path": "words/home.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "7",
+      "filename": "7.mp4",
+      "path": "words/7.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "college",
+      "filename": "college.mp4",
+      "path": "words/college.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "whole",
+      "filename": "whole.mp4",
+      "path": "words/whole.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "age",
+      "filename": "age.mp4",
+      "path": "words/age.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "her",
+      "filename": "her.mp4",
+      "path": "words/her.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "next",
+      "filename": "next.mp4",
+      "path": "words/next.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "do",
+      "filename": "do.mp4",
+      "path": "words/do.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "9",
+      "filename": "9.mp4",
+      "path": "words/9.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "on",
+      "filename": "on.mp4",
+      "path": "words/on.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "laugh",
+      "filename": "laugh.mp4",
+      "path": "words/laugh.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "finish",
+      "filename": "finish.mp4",
+      "path": "words/finish.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "bye",
+      "filename": "bye.mp4",
+      "path": "words/bye.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "our",
+      "filename": "our.mp4",
+      "path": "words/our.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "type",
+      "filename": "type.mp4",
+      "path": "words/type.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "keep",
+      "filename": "keep.mp4",
+      "path": "words/keep.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "3",
+      "filename": "3.mp4",
+      "path": "words/3.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "hello",
+      "filename": "hello.mp4",
+      "path": "words/hello.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "eat",
+      "filename": "eat.mp4",
+      "path": "words/eat.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "sign",
+      "filename": "sign.mp4",
+      "path": "words/sign.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "out",
+      "filename": "out.mp4",
+      "path": "words/out.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "change",
+      "filename": "change.mp4",
+      "path": "words/change.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "god",
+      "filename": "god.mp4",
+      "path": "words/god.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "alone",
+      "filename": "alone.mp4",
+      "path": "words/alone.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "which",
+      "filename": "which.mp4",
+      "path": "words/which.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "way",
+      "filename": "way.mp4",
+      "path": "words/way.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "all",
+      "filename": "all.mp4",
+      "path": "words/all.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "why",
+      "filename": "why.mp4",
+      "path": "words/why.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "invent",
+      "filename": "invent.mp4",
+      "path": "words/invent.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "more",
+      "filename": "more.mp4",
+      "path": "words/more.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "television",
+      "filename": "television.mp4",
+      "path": "words/television.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "cannot",
+      "filename": "cannot.mp4",
+      "path": "words/cannot.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "fight",
+      "filename": "fight.mp4",
+      "path": "words/fight.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "best",
+      "filename": "best.mp4",
+      "path": "words/best.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "good",
+      "filename": "good.mp4",
+      "path": "words/good.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "day",
+      "filename": "day.mp4",
+      "path": "words/day.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "busy",
+      "filename": "busy.mp4",
+      "path": "words/busy.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "yourself",
+      "filename": "yourself.mp4",
+      "path": "words/yourself.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "1",
+      "filename": "1.mp4",
+      "path": "words/1.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "here",
+      "filename": "here.mp4",
+      "path": "words/here.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "but",
+      "filename": "but.mp4",
+      "path": "words/but.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "again",
+      "filename": "again.mp4",
+      "path": "words/again.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "at",
+      "filename": "at.mp4",
+      "path": "words/at.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "to",
+      "filename": "to.mp4",
+      "path": "words/to.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "those",
+      "filename": "those.mp4",
+      "path": "words/those.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "so",
+      "filename": "so.mp4",
+      "path": "words/so.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "without",
+      "filename": "without.mp4",
+      "path": "words/without.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "2",
+      "filename": "2.mp4",
+      "path": "words/2.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "welcome",
+      "filename": "welcome.mp4",
+      "path": "words/welcome.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "you",
+      "filename": "you.mp4",
+      "path": "words/you.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "will",
+      "filename": "will.mp4",
+      "path": "words/will.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "where",
+      "filename": "where.mp4",
+      "path": "words/where.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "wash",
+      "filename": "wash.mp4",
+      "path": "words/wash.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "learn",
+      "filename": "learn.mp4",
+      "path": "words/learn.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "this",
+      "filename": "this.mp4",
+      "path": "words/this.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "homepage",
+      "filename": "homepage.mp4",
+      "path": "words/homepage.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "after",
+      "filename": "after.mp4",
+      "path": "words/after.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "now",
+      "filename": "now.mp4",
+      "path": "words/now.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "we",
+      "filename": "we.mp4",
+      "path": "words/we.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "who",
+      "filename": "who.mp4",
+      "path": "words/who.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "happy",
+      "filename": "happy.mp4",
+      "path": "words/happy.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "sound",
+      "filename": "sound.mp4",
+      "path": "words/sound.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "help",
+      "filename": "help.mp4",
+      "path": "words/help.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "world",
+      "filename": "world.mp4",
+      "path": "words/world.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "with",
+      "filename": "with.mp4",
+      "path": "words/with.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "0",
+      "filename": "0.mp4",
+      "path": "words/0.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "go",
+      "filename": "go.mp4",
+      "path": "words/go.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "8",
+      "filename": "8.mp4",
+      "path": "words/8.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "engineer",
+      "filename": "engineer.mp4",
+      "path": "words/engineer.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "glitter",
+      "filename": "glitter.mp4",
+      "path": "words/glitter.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "better",
+      "filename": "better.mp4",
+      "path": "words/better.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "pretty",
+      "filename": "pretty.mp4",
+      "path": "words/pretty.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "hand",
+      "filename": "hand.mp4",
+      "path": "words/hand.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "your",
+      "filename": "your.mp4",
+      "path": "words/your.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "hands",
+      "filename": "hands.mp4",
+      "path": "words/hands.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "whose",
+      "filename": "whose.mp4",
+      "path": "words/whose.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "my",
+      "filename": "my.mp4",
+      "path": "words/my.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "computer",
+      "filename": "computer.mp4",
+      "path": "words/computer.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "walk",
+      "filename": "walk.mp4",
+      "path": "words/walk.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "gold",
+      "filename": "gold.mp4",
+      "path": "words/gold.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "words",
+      "filename": "words.mp4",
+      "path": "words/words.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "distance",
+      "filename": "distance.mp4",
+      "path": "words/distance.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "us",
+      "filename": "us.mp4",
+      "path": "words/us.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "work",
+      "filename": "work.mp4",
+      "path": "words/work.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "does not",
+      "filename": "does not.mp4",
+      "path": "words/does not.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "come",
+      "filename": "come.mp4",
+      "path": "words/come.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "of",
+      "filename": "of.mp4",
+      "path": "words/of.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "name",
+      "filename": "name.mp4",
+      "path": "words/name.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "me",
+      "filename": "me.mp4",
+      "path": "words/me.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "ask",
+      "filename": "ask.mp4",
+      "path": "words/ask.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "right",
+      "filename": "right.mp4",
+      "path": "words/right.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "what",
+      "filename": "what.mp4",
+      "path": "words/what.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "beautiful",
+      "filename": "beautiful.mp4",
+      "path": "words/beautiful.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "they",
+      "filename": "they.mp4",
+      "path": "words/they.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "and",
+      "filename": "and.mp4",
+      "path": "words/and.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "can",
+      "filename": "can.mp4",
+      "path": "words/can.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "5",
+      "filename": "5.mp4",
+      "path": "words/5.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "before",
+      "filename": "before.mp4",
+      "path": "words/before.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "it",
+      "filename": "it.mp4",
+      "path": "words/it.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "study",
+      "filename": "study.mp4",
+      "path": "words/study.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "wrong",
+      "filename": "wrong.mp4",
+      "path": "words/wrong.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "stay",
+      "filename": "stay.mp4",
+      "path": "words/stay.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "talk",
+      "filename": "talk.mp4",
+      "path": "words/talk.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "against",
+      "filename": "against.mp4",
+      "path": "words/against.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "sing",
+      "filename": "sing.mp4",
+      "path": "words/sing.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "not",
+      "filename": "not.mp4",
+      "path": "words/not.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "time",
+      "filename": "time.mp4",
+      "path": "words/time.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "see",
+      "filename": "see.mp4",
+      "path": "words/see.mp4",
+      "category": "words"
+    },
+    {
+      "sign": "when",
+      "filename": "when.mp4",
+      "path": "words/when.mp4",
+      "category": "words"
+    }
+  ],
+  "letters": [
+    {
+      "sign": "w",
+      "filename": "w.mp4",
+      "path": "letters/w.mp4",
+      "category": "letters"
+    },
+    {
+      "sign": "s",
+      "filename": "s.mp4",
+      "path": "letters/s.mp4",
+      "category": "letters"
+    },
+    {
+      "sign": "a",
+      "filename": "a.mp4",
+      "path": "letters/a.mp4",
+      "category": "letters"
+    },
+    {
+      "sign": "l",
+      "filename": "l.mp4",
+      "path": "letters/l.mp4",
+      "category": "letters"
+    },
+    {
+      "sign": "n",
+      "filename": "n.mp4",
+      "path": "letters/n.mp4",
+      "category": "letters"
+    },
+    {
+      "sign": "c",
+      "filename": "c.mp4",
+      "path": "letters/c.mp4",
+      "category": "letters"
+    },
+    {
+      "sign": "b",
+      "filename": "b.mp4",
+      "path": "letters/b.mp4",
+      "category": "letters"
+    },
+    {
+      "sign": "q",
+      "filename": "q.mp4",
+      "path": "letters/q.mp4",
+      "category": "letters"
+    },
+    {
+      "sign": "j",
+      "filename": "j.mp4",
+      "path": "letters/j.mp4",
+      "category": "letters"
+    },
+    {
+      "sign": "k",
+      "filename": "k.mp4",
+      "path": "letters/k.mp4",
+      "category": "letters"
+    },
+    {
+      "sign": "y",
+      "filename": "y.mp4",
+      "path": "letters/y.mp4",
+      "category": "letters"
+    },
+    {
+      "sign": "r",
+      "filename": "r.mp4",
+      "path": "letters/r.mp4",
+      "category": "letters"
+    },
+    {
+      "sign": "g",
+      "filename": "g.mp4",
+      "path": "letters/g.mp4",
+      "category": "letters"
+    },
+    {
+      "sign": "p",
+      "filename": "p.mp4",
+      "path": "letters/p.mp4",
+      "category": "letters"
+    },
+    {
+      "sign": "d",
+      "filename": "d.mp4",
+      "path": "letters/d.mp4",
+      "category": "letters"
+    },
+    {
+      "sign": "u",
+      "filename": "u.mp4",
+      "path": "letters/u.mp4",
+      "category": "letters"
+    },
+    {
+      "sign": "i",
+      "filename": "i.mp4",
+      "path": "letters/i.mp4",
+      "category": "letters"
+    },
+    {
+      "sign": "v",
+      "filename": "v.mp4",
+      "path": "letters/v.mp4",
+      "category": "letters"
+    },
+    {
+      "sign": "h",
+      "filename": "h.mp4",
+      "path": "letters/h.mp4",
+      "category": "letters"
+    },
+    {
+      "sign": "e",
+      "filename": "e.mp4",
+      "path": "letters/e.mp4",
+      "category": "letters"
+    },
+    {
+      "sign": "m",
+      "filename": "m.mp4",
+      "path": "letters/m.mp4",
+      "category": "letters"
+    },
+    {
+      "sign": "t",
+      "filename": "t.mp4",
+      "path": "letters/t.mp4",
+      "category": "letters"
+    },
+    {
+      "sign": "z",
+      "filename": "z.mp4",
+      "path": "letters/z.mp4",
+      "category": "letters"
+    },
+    {
+      "sign": "o",
+      "filename": "o.mp4",
+      "path": "letters/o.mp4",
+      "category": "letters"
+    },
+    {
+      "sign": "x",
+      "filename": "x.mp4",
+      "path": "letters/x.mp4",
+      "category": "letters"
+    },
+    {
+      "sign": "f",
+      "filename": "f.mp4",
+      "path": "letters/f.mp4",
+      "category": "letters"
+    }
+  ],
+  "phrases": []
+}

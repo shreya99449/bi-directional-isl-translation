@@ -17,6 +17,11 @@ def pred_main():
     from tkinter import messagebox
     import tkinter as tk
 
+    # resolve resource paths relative to this file
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+    FILES_DIR = os.path.join(BASE_DIR, "files")
+    MODEL_PATH = os.path.join(FILES_DIR, "CNN")
+    SIGNS_IMAGE_PATH = os.path.join(FILES_DIR, "signs.png")
 
     #global variables
     bg=None
@@ -37,20 +42,80 @@ def pred_main():
     words_list=[]
     prev_sign=None
     count_same_sign=0
+    frames_since_last_sign=0  # track pause for auto-spacing
+    PAUSE_THRESHOLD=100  # frames to wait before auto-adding space (adjust as needed)
+    
+    # Common words for autocomplete suggestions.
+    # Keep them SHORT so all options are visible on screen.
+    common_words = [
+        # A
+        'a', 'all', 'and', 'are', 'again', 'away',
+        # B
+        'be', 'busy', 'back', 'bye', 'bad', 'best',
+        # C
+        'can', 'come', 'cool', 'call', 'care', 'check',
+        # D
+        'do', 'did', 'done', 'dont', 'dear', 'down',
+        # E
+        'eat', 'easy', 'else', 'end', 'ever', 'enjoy',
+        # F
+        'fine', 'food', 'friend', 'family', 'fun', 'for',
+        # G
+        'go', 'good', 'great', 'give', 'gone', 'game',
+        # H
+        'hi', 'hello', 'hey', 'how', 'here', 'help',
+        # I
+        'i', 'i am', 'i am fine', 'i am ok', 'i know', 'i feel',
+        # J
+        'job', 'just', 'joke', 'join', 'joy', 'journey',
+        # K
+        'keep', 'kind', 'know', 'kept', 'knew', 'kid',
+        # L
+        'love', 'like', 'life', 'long', 'look', 'let',
+        # M
+        'me', 'my', 'more', 'much', 'made', 'meet',
+        # N
+        'no', 'not', 'name', 'need', 'nice', 'next',
+        # O
+        'ok', 'okay', 'on', 'only', 'one', 'open',
+        # P
+        'please', 'play', 'put', 'pick', 'peace', 'phone',
+        # Q
+        'quick', 'quiet', 'quite', 'question', 'quit', 'queue',
+        # R
+        'right', 'read', 'really', 'rest', 'ready', 'reply',
+        # S
+        'sorry', 'see', 'soon', 'sleep', 'safe', 'smile',
+        # T
+        'thanks', 'thank', 'take', 'talk', 'today', 'tomorrow',
+        # U
+        'up', 'us', 'use', 'under', 'until', 'usual',
+        # V
+        'very', 'visit', 'voice', 'video', 'value', 'view',
+        # W
+        'we', 'what', 'when', 'where', 'who', 'wait',
+        # X
+        'xray', 'xmas', 'xtra', 'xoxo',
+        # Y
+        'yes', 'you', 'your', 'yours', 'yeah', 'yet',
+        # Z
+        'zero', 'zone', 'zoom', 'zoo'
+    ]
+    suggestions = []  # current word suggestions
 
+    # choose processing method
+    # 1: background subtraction (default)
+    # 2: HSV-based skin segmentation
     method = 1
 
-    option = messagebox.askquestion('Select option', 'Choose default method ?')
-    if option == 'yes':
-        method = 2
-    else:
-        method = 1
-
-    model='files/CNN'
-
-    infile = open(model,'rb')
-    cnn = pickle.load(infile)
-    infile.close()
+    # load CNN model
+    if not os.path.exists(MODEL_PATH):
+        messagebox.showerror("Missing model", f"Model file not found at:\n{MODEL_PATH}\n\n"
+                                              f"Please download the 'files' folder from the original repository "
+                                              f"and place it in the same directory as Prediction.py.")
+        return
+    with open(MODEL_PATH, 'rb') as infile:
+        cnn = pickle.load(infile)
 
     bg=None
     count=0
@@ -77,16 +142,64 @@ def pred_main():
             return (thresh,max_cont)
 
     # output the recognized sign in form of speech
-    engine=pyttsx3.init()
-    engine.setProperty("rate",100)
-    voices=engine.getProperty("voices")
-    engine.setProperty("voice",voices[1].id)
+    try:
+        engine = pyttsx3.init()
+        engine.setProperty("rate", 100)
+        voices = engine.getProperty("voices")
+        if len(voices) > 1:
+            engine.setProperty("voice", voices[1].id)
+    except Exception as e:
+        engine = None
 
     def say_sign(sign):
+        if engine is None:
+            return
         while engine._inLoop:
             pass
         engine.say(sign)
         engine.runAndWait()
+
+    def get_word_suggestions(prefix, max_suggestions=6):
+        """Get word/phrase suggestions based on prefix.
+
+        Suggestions are prioritised by:
+        1) prefix match (case-insensitive)
+        2) shorter length first
+        3) then alphabetically
+        """
+        if not prefix:
+            return []
+        prefix_lower = prefix.lower()
+        # strict prefix match on full phrase/word
+        matches = [word for word in common_words if word.lower().startswith(prefix_lower)]
+        matches.sort(key=lambda x: (len(x), x.lower()))
+        return matches[:max_suggestions]
+
+    def get_current_word():
+        """Get the current word being typed (everything after last space)"""
+        if not words_list:
+            return ''
+        # Find the last space
+        text = ''.join(words_list)
+        last_space_idx = text.rfind(' ')
+        if last_space_idx == -1:
+            return text
+        return text[last_space_idx + 1:]
+
+    def replace_current_word(new_word):
+        """Replace the current word with a new word"""
+        if not words_list:
+            words_list.extend(list(new_word))
+            return
+        text = ''.join(words_list)
+        last_space_idx = text.rfind(' ')
+        if last_space_idx == -1:
+            words_list.clear()
+            words_list.extend(list(new_word))
+        else:
+            # Keep everything up to and including the last space, then add new word
+            words_list.clear()
+            words_list.extend(list(text[:last_space_idx + 1] + new_word))
 
     def n(x):
         pass
@@ -104,9 +217,10 @@ def pred_main():
     while(cam.isOpened()):
         _,frame=cam.read(cv2.CAP_DSHOW)
         if frame is not None:
-            orig_signs=cv2.imread('files/signs.png')
-            signs=cv2.resize(orig_signs,(600,600))
-            cv2.imshow("Signs",signs)
+            orig_signs = cv2.imread(SIGNS_IMAGE_PATH)
+            if orig_signs is not None:
+                signs = cv2.resize(orig_signs, (600, 600))
+                cv2.imshow("Signs", signs)
             frame=imutils.resize(frame,width=700)
             frame=cv2.flip(frame,1)
             clone=frame.copy()
@@ -121,11 +235,12 @@ def pred_main():
                 if(num_frames<30):
                     run_avg(gray,aWeight)
                     cv2.putText(clone, "Keep the Camera still.", (10, 100), cv2.FONT_HERSHEY_COMPLEX, 0.8, (0, 0, 0))
+                    frames_since_last_sign += 1  # increment during calibration
                 else:
                     cv2.putText(clone, "Press esc to exit.", (10, 200), cv2.FONT_HERSHEY_COMPLEX, 0.5, (0, 0, 0))
                     cv2.putText(clone, "Keep the Camera still.", (10, 50), cv2.FONT_HERSHEY_COMPLEX, 0.8, (0, 0, 0))
                     cv2.putText(clone, "Put your hand in the rectangle", (10, 100), cv2.FONT_HERSHEY_COMPLEX, 0.5,(0, 0, 0))
-                    cv2.putText(clone, "Press the key of the sample", (10, 150), cv2.FONT_HERSHEY_COMPLEX, 0.5,(0, 0, 0))
+                    cv2.putText(clone, "Pause between words for auto-spacing", (10, 150), cv2.FONT_HERSHEY_COMPLEX, 0.5,(0, 0, 0))
                     hand=extract_hand(gray)
                     if hand is not None:
                         thresh,max_cont=hand
@@ -193,36 +308,27 @@ def pred_main():
                                     result_list = []
                                     if prev_sign is not None:
                                         if prev_sign != predict_sign:
-                                            #print(words_list)
-                                            words_list += str(predict_sign)
+                                            # reset pause counter when new sign detected
+                                            frames_since_last_sign = 0
+                                            # just add the letter (auto-space already handled if pause occurred)
+                                            words_list.append(str(predict_sign))
                                             Thread(target=say_sign, args=(predict_sign,)).start()
                                     else:
+                                        frames_since_last_sign = 0
+                                        words_list.append(str(predict_sign))
                                         Thread(target=say_sign, args=(predict_sign,)).start()
                                         # prev_sign=predict_sign
                                     prev_sign = predict_sign
                                 # print(words_list)
                                 # cv2.putText(clone,'Sign'+str(predict_sign), (100, 300), cv2.FONT_HERSHEY_COMPLEX, 2, (0, 0, 0))
-
-                            '''print(final_sign, " ", prev_sign," ",prob)
-                            #if prev_sign and prob>=90:
-                            if final_sign == prev_sign:
-                                count+=1
-                            else:
-                                count=0
-
-                            if count>15:
-                                Thread(target=say_sign, args=(final_sign,)).start()
-                                count=0
-
-                            prev_sign=final_sign
-                            print(count)'''
-
-
-
                         else:
-                            if words_list is not None:
-                                # Thread(target=say_sign,args=(words_list,)).start()
-                                words_list.clear()
+                            # no hand detected or sign not recognized - increment pause counter
+                            frames_since_last_sign += 1
+                    else:
+                        # no hand detected - increment pause counter
+                        frames_since_last_sign += 1
+
+
 
             elif method==2:
                 hsv = cv2.cvtColor(roi, cv2.COLOR_BGR2HSV)
@@ -288,20 +394,57 @@ def pred_main():
                                     result_list = []
                                     if prev_sign is not None:
                                         if prev_sign != predict_sign:
-                                            # print(words_list)
-                                            words_list += str(predict_sign)
+                                            # reset pause counter when new sign detected
+                                            frames_since_last_sign = 0
+                                            # just add the letter (auto-space already handled if pause occurred)
+                                            words_list.append(str(predict_sign))
                                             Thread(target=say_sign, args=(predict_sign,)).start()
                                     else:
+                                        frames_since_last_sign = 0
+                                        words_list.append(str(predict_sign))
                                         Thread(target=say_sign, args=(predict_sign,)).start()
                                         # prev_sign=predict_sign
                                     prev_sign = predict_sign
                                 # print(words_list)
                                 # cv2.putText(clone,'Sign'+str(predict_sign), (100, 300), cv2.FONT_HERSHEY_COMPLEX, 2, (0, 0, 0))
-
                         else:
-                            if words_list is not None:
-                                # Thread(target=say_sign,args=(words_list,)).start()
-                                words_list.clear()
+                            # no hand detected or sign not recognized - increment pause counter
+                            frames_since_last_sign += 1
+                    else:
+                        # max_cont is None - increment pause counter
+                        frames_since_last_sign += 1
+                else:
+                    # no contours detected - increment pause counter
+                    frames_since_last_sign += 1
+            # auto-add space after pause (for both methods)
+            if frames_since_last_sign > PAUSE_THRESHOLD and words_list:
+                if words_list[-1] != ' ':
+                    words_list.append(' ')
+                frames_since_last_sign = 0  # reset to avoid multiple spaces
+
+            # show accumulated text at bottom of the frame
+            if words_list:
+                text = ''.join(words_list)
+            else:
+                text = ''
+            cv2.putText(clone, 'Text: ' + text, (10, 360), cv2.FONT_HERSHEY_COMPLEX, 0.7, (255, 0, 0), 2)
+            
+            # Get and display word suggestions
+            current_word = get_current_word()
+            if current_word:
+                suggestions = get_word_suggestions(current_word)
+                if suggestions:
+                    # keep labels short so all fit on screen
+                    shown = []
+                    for i, word in enumerate(suggestions):
+                        label = word
+                        if len(label) > 10:
+                            label = label[:10] + "…"
+                        shown.append(f"{i+1}.{label}")
+                    suggestions_text = ' | '.join(shown)
+                    cv2.putText(clone, 'Suggestions: ' + suggestions_text, (10, 330), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 255, 255), 1)
+            
+            cv2.putText(clone, 'Controls: SPACE=add space | B=backspace | C=clear | S=speak | 1-9=select suggestion', (10, 390), cv2.FONT_HERSHEY_SIMPLEX, 0.4, (100, 100, 100), 1)
 
             cv2.rectangle(clone, (l, t), (r, b), (0, 255, 0), 2)
             num_frames += 1
@@ -312,8 +455,27 @@ def pred_main():
             break
 
         k=cv2.waitKey(1)& 0xFF
-        if (k==27):
-           break
+        if k==27:  # ESC: exit
+            break
+        elif k==ord(' '):  # SPACE: add word separator
+            if words_list and words_list[-1] != ' ':
+                words_list.append(' ')
+        elif k==ord('b') or k==8:  # B or Backspace: delete last character
+            if words_list:
+                words_list.pop()
+        elif k==ord('c'):  # C: clear text
+            words_list.clear()
+        elif k==ord('s'):  # S: speak full text
+            if words_list:
+                Thread(target=say_sign, args=(''.join(words_list),)).start()
+        elif ord('1') <= k <= ord('9'):  # Number keys 1-9: select suggestion
+            current_word = get_current_word()
+            if current_word:
+                suggestions = get_word_suggestions(current_word)
+                suggestion_idx = k - ord('1')  # 0-8 for keys 1-9
+                if 0 <= suggestion_idx < len(suggestions):
+                    replace_current_word(suggestions[suggestion_idx])
+                    words_list.append(' ')  # Add space after selected word
 
 
     cam.release()
