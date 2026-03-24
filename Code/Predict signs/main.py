@@ -262,36 +262,77 @@ def loggin():
 
                 def launch_text_audio_isl():
                     try:
-                        # Prefer ISL-CONVERTER-main (new integrated project) inside this repo
+                        # Open ISL Bridge Web App (text + audio -> ISL)
                         base_dir = os.path.dirname(os.path.abspath(__file__))
                         project_root = os.path.dirname(os.path.dirname(base_dir))
-                        converter_root = os.path.join(project_root, "ISL-CONVERTER-main")
-                        if not os.path.isdir(converter_root):
+                        isl_bridge_root = os.path.join(project_root, "isl-bridge-main")
+                        if not os.path.isdir(isl_bridge_root):
                             messagebox.showerror(
-                                "Missing converter",
-                                f"Could not find 'ISL-CONVERTER-main' at:\n{converter_root}\n\n"
-                                f"Please ensure the 'ISL-CONVERTER-main' folder is inside the "
-                                f"'Indian-Sign-Language-Recognition-master' folder."
+                                "Missing isl-bridge-main",
+                                f"Could not find 'isl-bridge-main' at:\n{isl_bridge_root}",
                             )
                             return
 
-                        # Try to start backend API (FastAPI / uvicorn) in background
-                        backend_dir = os.path.join(converter_root, "backend")
-                        if os.path.isdir(backend_dir):
-                            try:
+                        isl_bridge_port = 8080
+                        web_url = f"http://localhost:{isl_bridge_port}/"
+
+                        # If dependencies aren't installed yet, explain how to fix.
+                        vite_bin = os.path.join(isl_bridge_root, "node_modules", ".bin", "vite")
+                        if not os.path.exists(vite_bin):
+                            messagebox.showerror(
+                                "ISL Bridge not ready",
+                                "The ISL Bridge app dependencies are not installed.\n\n"
+                                "Run these commands inside:\n"
+                                f"  {isl_bridge_root}\n\n"
+                                "  npm install --no-audit --no-fund\n"
+                                "  npm run dev\n"
+                                f"\nThen open: {web_url}",
+                            )
+                            os.system(f'start \"\" \"{web_url}\"')
+                            return
+
+                        # Helper to check if the expected dev server port is open.
+                        def is_port_open(host, port):
+                            import socket
+
+                            with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+                                s.settimeout(0.5)
+                                return s.connect_ex((host, port)) == 0
+
+                        # Best-effort: start dev server if port isn't open yet.
+                        try:
+                            if not is_port_open("127.0.0.1", isl_bridge_port):
                                 subprocess.Popen(
-                                    [sys.executable, "-m", "uvicorn", "server:app", "--port", "8000"],
-                                    cwd=backend_dir,
+                                    ["npm", "run", "dev"],
+                                    cwd=isl_bridge_root,
                                     stdout=subprocess.DEVNULL,
                                     stderr=subprocess.DEVNULL,
                                 )
-                            except Exception:
-                                pass
+                                # Wait a bit for the dev server to be ready, then open the URL.
+                                # This avoids opening the page while Vite is still starting.
+                                import time
+                                for _ in range(40):  # ~20 seconds total
+                                    if is_port_open("127.0.0.1", isl_bridge_port):
+                                        break
+                                    time.sleep(0.5)
+                        except Exception:
+                            # Even if auto-start fails, we still try opening the URL.
+                            pass
 
-                        # Finally, open frontend URL (assumes you have already run `npm install` once)
-                        os.system("start \"\" http://localhost:3000/")
+                        # If it still isn't open, show a helpful error.
+                        if not is_port_open("127.0.0.1", isl_bridge_port):
+                            messagebox.showerror(
+                                "ISL Bridge server not running",
+                                "Could not reach the ISL Bridge dev server.\n\n"
+                                "Try running manually:\n"
+                                f"  cd \"{isl_bridge_root}\"\n"
+                                "  npm run dev\n\n"
+                                f"Expected: {web_url}",
+                            )
+
+                        os.system(f'start "" \"{web_url}\"')
                     except Exception as e:
-                        messagebox.showerror("Error", f"Failed to launch Text/Audio to ISL module:\n{e}")
+                        messagebox.showerror("Error", f"Failed to open ISL Bridge:\n{e}")
 
                 btn3w2 = ttk.Button(f1, text="Translate speech", command=launch_text_audio_isl)
                 btn3w2.place(x=255, y=170, width=150, height=30)

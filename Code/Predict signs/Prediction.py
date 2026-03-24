@@ -28,7 +28,31 @@ def pred_main():
     visual_dict={0:'0',1:'1',2:'2',3:'3',4:'4',5:'5',6:'6',7:'7',8:'8',9:'9',10:'a',11:'b',12:'c',13:'d',14:'e',15:'f',16:'g',17:'h',18:'i',19:'j',20:'k',21:'l',22:'m',23:'n',24:'o',25:'p',26:'q',27:'r',
              28:'s',29:'t',30:'u',31:'v',32:'w',33:'x',34:'y',35:'z'}
     aWeight=0.5
-    cam=cv2.VideoCapture(0)
+    # Try to open camera. Some systems need CAP_DSHOW; also the default index might not be 0.
+    cam = cv2.VideoCapture(0)
+    if not cam.isOpened():
+        try:
+            cam.release()
+        except Exception:
+            pass
+        cam = cv2.VideoCapture(0, cv2.CAP_DSHOW)
+
+    if not cam.isOpened():
+        # Last attempt: try other camera indexes.
+        for idx in [1, 2, 3]:
+            cam = cv2.VideoCapture(idx)
+            if cam.isOpened():
+                break
+
+    if not cam.isOpened():
+        messagebox.showerror(
+            "Camera not available",
+            "OpenCV could not open your camera.\n\n"
+            "1) Make sure no other app is using the camera.\n"
+            "2) Check Windows privacy permissions for Camera.\n"
+            "3) If you have a different camera device, try changing the index in Prediction.py (currently 0).",
+        )
+        return
     #t,r,b,l=100,350,228,478
 
     # Global Variables
@@ -113,6 +137,14 @@ def pred_main():
         messagebox.showerror("Missing model", f"Model file not found at:\n{MODEL_PATH}\n\n"
                                               f"Please download the 'files' folder from the original repository "
                                               f"and place it in the same directory as Prediction.py.")
+        return
+    if not os.path.exists(SIGNS_IMAGE_PATH):
+        messagebox.showerror(
+            "Missing signs image",
+            f"Signs preview image not found at:\n{SIGNS_IMAGE_PATH}\n\n"
+            "Please download the 'files' folder from the original repository "
+            "and place it in the same directory as Prediction.py.",
+        )
         return
     with open(MODEL_PATH, 'rb') as infile:
         cnn = pickle.load(infile)

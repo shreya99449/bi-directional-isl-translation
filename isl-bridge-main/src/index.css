@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 230 25% 96%;
+    --foreground: 230 30% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 230 30% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 230 30% 10%;
+
+    --primary: 255 65% 52%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 240 30% 92%;
+    --secondary-foreground: 255 50% 35%;
+
+    --muted: 230 18% 92%;
+    --muted-foreground: 230 12% 46%;
+
+    --accent: 270 60% 60%;
+    --accent-foreground: 270 60% 15%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 230 20% 87%;
+    --input: 230 20% 87%;
+    --ring: 255 65% 52%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 255 65% 52%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 255 30% 95%;
+    --sidebar-accent-foreground: 255 50% 35%;
+    --sidebar-border: 230 20% 87%;
+    --sidebar-ring: 255 65% 52%;
+
+    /* Custom tokens */
+    --surface-elevated: 0 0% 100%;
+    --word-active: 255 65% 52%;
+    --word-done: 255 30% 75%;
+    --word-pending: 230 12% 46%;
+  }
+
+  .dark {
+    --background: 230 30% 8%;
+    --foreground: 230 15% 90%;
+
+    --card: 230 28% 12%;
+    --card-foreground: 230 15% 90%;
+
+    --popover: 230 28% 12%;
+    --popover-foreground: 230 15% 90%;
+
+    --primary: 265 70% 62%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 240 25% 18%;
+    --secondary-foreground: 265 50% 80%;
+
+    --muted: 230 22% 16%;
+    --muted-foreground: 230 15% 55%;
+
+    --accent: 275 55% 55%;
+    --accent-foreground: 275 55% 90%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 230 22% 20%;
+    --input: 230 22% 20%;
+    --ring: 265 70% 62%;
+
+    --sidebar-background: 230 28% 10%;
+    --sidebar-foreground: 230 15% 75%;
+    --sidebar-primary: 265 70% 62%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 265 25% 20%;
+    --sidebar-accent-foreground: 265 50% 80%;
+    --sidebar-border: 230 22% 20%;
+    --sidebar-ring: 265 70% 62%;
+
+    --surface-elevated: 230 28% 14%;
+    --word-active: 265 70% 62%;
+    --word-done: 265 30% 45%;
+    --word-pending: 230 15% 55%;
+  }
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
